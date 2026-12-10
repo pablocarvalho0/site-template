@@ -40,10 +40,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.16.1",
-    "eslint": "^9.39.5",
-    "eslint-plugin-astro": "^1.7.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
@@ -51,7 +51,7 @@
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   },
   "description": "Molde de sites do Pablo (Astro + React + Tailwind + shadcn/ui)."
 }
