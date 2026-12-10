@@ -16,14 +16,12 @@ const inicio = import.meta.env.BASE_URL;
   </nav>
 
   <div class="mx-auto max-w-5xl px-5 pt-12 pb-20 sm:pt-20 sm:pb-28">
-    {
-      hero.selo && (
-        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white">
-          <span class="size-2 rounded-full bg-acento" />
-          {hero.selo}
-        </p>
-      )
-    }
+    {hero.selo && (
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white">
+        <span class="size-2 rounded-full bg-acento" />
+        {hero.selo}
+      </p>
+    )}
     <h1 class="text-[2.6rem] leading-[1.05] font-extrabold sm:text-6xl">
       {hero.titulo}
       <br />

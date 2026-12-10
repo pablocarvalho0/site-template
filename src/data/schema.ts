@@ -31,7 +31,10 @@ export const siteSchema = z.object({
   passos: z.object({
     rotulo: z.string(),
     titulo: z.string(),
-    itens: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1).max(6),
+    itens: z
+      .array(z.object({ titulo: z.string(), texto: z.string() }))
+      .min(1)
+      .max(6),
   }),
   faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).min(1),
   rodape: z.object({ texto: z.string() }),

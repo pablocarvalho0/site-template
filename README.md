@@ -13,12 +13,12 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-| Script               | O que faz                                                   |
-| -------------------- | ----------------------------------------------------------- |
-| `npm run dev`        | servidor local com recarga instantânea                      |
-| `npm run build`      | gera o site estático em `dist/`                             |
-| `npm run lint`       | ESLint (inclui regras de acessibilidade)                    |
-| `npm run format`     | Prettier (formata tudo); `format:check` só confere          |
-| `npm run check`      | `astro check` + `tsc` (tipos e o schema do `site.json`)     |
-| `npm run og`         | gera `public/og.png` (precisa do Playwright com Chromium)   |
-| `npm run lighthouse` | Lighthouse CI no `dist/` (rode `npm run build` antes)       |
+| Script               | O que faz                                                 |
+| -------------------- | --------------------------------------------------------- |
+| `npm run dev`        | servidor local com recarga instantânea                    |
+| `npm run build`      | gera o site estático em `dist/`                           |
+| `npm run lint`       | ESLint (inclui regras de acessibilidade)                  |
+| `npm run format`     | Prettier (formata tudo); `format:check` só confere        |
+| `npm run check`      | `astro check` + `tsc` (tipos e o schema do `site.json`)   |
+| `npm run og`         | gera `public/og.png` (precisa do Playwright com Chromium) |
+| `npm run lighthouse` | Lighthouse CI no `dist/` (rode `npm run build` antes)     |
