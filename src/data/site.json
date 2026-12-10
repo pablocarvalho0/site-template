@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "nome": "Nome do Projeto",
+    "titulo": "Nome do Projeto | Frase curta do que é",
+    "descricao": "Uma ou duas frases dizendo o que é, para quem é e o que a pessoa ganha. Entre 50 e 170 caracteres.",
+    "idioma": "pt-BR",
+    "ogImagem": null,
+    "ogAlt": "Nome do Projeto: frase curta do que é."
+  },
+  "links": {
+    "cta": "https://tally.so/r/EXEMPLO",
+    "instagram": null,
+    "email": null
+  },
+  "hero": {
+    "selo": "Uma frase de contexto",
+    "titulo": "Título forte",
+    "destaque": "em duas linhas",
+    "subtitulo": "Subtítulo que explica a promessa em uma linha",
+    "texto": "Texto de apoio curto. Troque tudo isto em src/data/site.json.",
+    "cta": "Quero participar",
+    "aviso": null
+  },
+  "passos": {
+    "rotulo": "Como funciona",
+    "titulo": "Três passos",
+    "itens": [
+      { "titulo": "Primeiro passo", "texto": "O que a pessoa faz primeiro." },
+      { "titulo": "Segundo passo", "texto": "O que acontece em seguida." },
+      { "titulo": "Terceiro passo", "texto": "O resultado que ela recebe." }
+    ]
+  },
+  "faq": [
+    { "pergunta": "Pergunta frequente?", "resposta": "Resposta curta e direta." }
+  ],
+  "rodape": {
+    "texto": "Frase de fechamento ou ressalva do projeto."
+  }
+}

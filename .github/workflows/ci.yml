@@ -1,0 +1,21 @@
+# Checagens de qualidade em todo PR (workflow compartilhado em pablocarvalho0/workflows).
+# O job "ci" é o check exigido pela proteção da main.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: pablocarvalho0/workflows/.github/workflows/astro-ci.yml@main
+    with:
+      lighthouse: true
