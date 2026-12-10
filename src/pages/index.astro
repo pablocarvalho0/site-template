@@ -1,0 +1,17 @@
+---
+import Base from "@/layouts/Base.astro";
+import Hero from "@/components/sections/Hero.astro";
+import ComoFunciona from "@/components/sections/ComoFunciona.astro";
+import Faq from "@/components/sections/Faq";
+import Rodape from "@/components/sections/Rodape.astro";
+import { site } from "@/data/schema";
+---
+
+<Base>
+  <Hero />
+  <main id="conteudo">
+    <ComoFunciona />
+    <Faq client:visible perguntas={site.faq} />
+  </main>
+  <Rodape />
+</Base>

@@ -1,0 +1,69 @@
+---
+import "@/styles/theme.css";
+import { site } from "@/data/schema";
+
+const { meta } = site;
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const og = meta.ogImagem ? new URL(meta.ogImagem, canonical).href : null;
+const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: meta.nome,
+  url: canonical,
+  description: meta.descricao,
+  ...(site.links.email ? { email: site.links.email } : {}),
+  ...(site.links.instagram ? { sameAs: [site.links.instagram] } : {}),
+};
+---
+
+<!doctype html>
+<html lang={meta.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.titulo}</title>
+    <meta name="description" content={meta.descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#06275a" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={meta.nome} />
+    <meta property="og:title" content={meta.titulo} />
+    <meta property="og:description" content={meta.descricao} />
+    <meta property="og:url" content={canonical} />
+    {og && (
+      <>
+        <meta property="og:image" content={og} />
+        <meta property="og:image:secure_url" content={og} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={meta.ogAlt} />
+      </>
+    )}
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content={og ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={meta.titulo} />
+    <meta name="twitter:description" content={meta.descricao} />
+    {og && <meta name="twitter:image" content={og} />}
+    {og && <meta name="twitter:image:alt" content={meta.ogAlt} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-acento px-4 py-3 font-semibold text-marca-escuro focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+  </body>
+</html>

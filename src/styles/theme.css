@@ -1,0 +1,118 @@
+/*
+ * Design tokens do site (molde pablocarvalho0/site-template).
+ * Para criar um site novo, troque a paleta abaixo (marca, acento, destaque) e o site.json.
+ * Confira o contraste AA de cada par texto/fundo que usar.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Paleta da bandeira */
+  --marca: #0b4aa2;
+  --marca-escuro: #06275a;
+  --marca-claro: #e9f1fc;
+  --acento: #ffd21f;
+  --acento-escuro: #e6b800;
+  --destaque: #007236;
+  --destaque-escuro: #00602c;
+  --destaque-claro: #e6f5ec;
+  --branco: #ffffff;
+  --tinta: #0d1b2e;
+
+  /* Papéis semânticos (nomes usados pelo shadcn/ui) */
+  --background: var(--branco);
+  --foreground: var(--tinta);
+  --card: var(--branco);
+  --card-foreground: var(--tinta);
+  --primary: var(--marca);
+  --primary-foreground: var(--branco);
+  --secondary: var(--marca-claro);
+  --secondary-foreground: var(--marca-escuro);
+  --accent: var(--acento);
+  --accent-foreground: var(--marca-escuro);
+  --muted: #f3f5f8;
+  --muted-foreground: #4a5568;
+  --destructive: #b42318;
+  --border: #d9e1ec;
+  --input: #d9e1ec;
+  --ring: var(--marca);
+
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-marca: var(--marca);
+  --color-marca-escuro: var(--marca-escuro);
+  --color-marca-claro: var(--marca-claro);
+  --color-acento: var(--acento);
+  --color-acento-escuro: var(--acento-escuro);
+  --color-destaque: var(--destaque);
+  --color-destaque-escuro: var(--destaque-escuro);
+  --color-destaque-claro: var(--destaque-claro);
+  --color-tinta: var(--tinta);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-cartao: 0 1px 2px rgb(6 39 90 / 0.06), 0 8px 24px -8px rgb(6 39 90 / 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-marca;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

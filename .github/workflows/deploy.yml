@@ -1,0 +1,19 @@
+# Publica no GitHub Pages (main) e cada PR em /pr-preview/pr-N/ (workflow compartilhado em pablocarvalho0/workflows).
+# Repo-modelo: o deploy só roda nos sites criados a partir dele, não no próprio site-template.
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    if: github.repository != 'pablocarvalho0/site-template'
+    uses: pablocarvalho0/workflows/.github/workflows/astro-pages-deploy.yml@main

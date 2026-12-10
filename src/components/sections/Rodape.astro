@@ -1,0 +1,44 @@
+---
+import { Mail, AtSign } from "lucide-react";
+import { site } from "@/data/schema";
+
+const { links, meta } = site;
+---
+
+<footer class="bg-marca-escuro px-5 pt-12 pb-10 text-white">
+  <div class="mx-auto max-w-5xl">
+    <p class="font-display text-xl font-extrabold">{meta.nome}</p>
+    <p class="mt-2 text-base text-blue-100">{site.hero.subtitulo}</p>
+
+    {(links.instagram || links.email) && (
+      <ul class="mt-6 flex flex-col gap-1 sm:flex-row sm:gap-6">
+        {links.instagram && (
+          <li>
+            <a
+              href={links.instagram}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
+            >
+              <AtSign className="size-5" aria-hidden="true" />
+              Instagram
+            </a>
+          </li>
+        )}
+        {links.email && (
+          <li>
+            <a
+              href={`mailto:${links.email}`}
+              class="inline-flex min-h-11 items-center gap-2 font-semibold break-all underline-offset-4 hover:underline"
+            >
+              <Mail className="size-5 shrink-0" aria-hidden="true" />
+              {links.email}
+            </a>
+          </li>
+        )}
+      </ul>
+    )}
+
+    <p class="mt-8 border-t border-white/20 pt-6 text-sm text-blue-100">{site.rodape.texto}</p>
+  </div>
+</footer>
